@@ -12,7 +12,7 @@ from operaciones.transacciones import (
 )
 
 
-def menu(nombre):
+def menu(pin):
     """Muestra el menú principal del cajero automático."""
 
     opcion = ""
@@ -30,16 +30,16 @@ def menu(nombre):
         opcion = input("Seleccione una opción: ").strip()
 
         if opcion == "1":
-            consultar_saldo(nombre)
+            consultar_saldo(pin)
 
         elif opcion == "2":
-            depositar(nombre)
+            depositar(pin)
 
         elif opcion == "3":
-            retirar(nombre)
+            retirar(pin)
 
         elif opcion == "4":
-            historial(nombre)
+            historial(pin)
 
         elif opcion == "5":
             print("Gracias por utilizar el cajero.")

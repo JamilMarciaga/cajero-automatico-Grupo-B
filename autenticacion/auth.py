@@ -8,22 +8,14 @@ from usuarios.usuario import obtener_usuario
 
 
 def iniciar_sesion():
-
     print("\n===== INICIO DE SESIÓN =====")
 
-    nombre = input("Usuario: ")
-
-    pin = input("PIN: ")
-
-    usuario = obtener_usuario(nombre)
+    pin = input("PIN: ").strip()
+    usuario = obtener_usuario(pin)
 
     if usuario is None:
-        print("Usuario no existe.")
+        print("PIN incorrecto.")
         return None
 
-    if usuario["pin"] == pin:
-        print("\nAcceso concedido.")
-        return nombre
-
-    print("PIN incorrecto.")
-    return None
+    print("\nAcceso concedido.")
+    return pin

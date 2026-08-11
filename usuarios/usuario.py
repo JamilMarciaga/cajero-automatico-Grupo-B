@@ -57,3 +57,12 @@ class GestorUsuarios:
             usuario['historial'].append(movimiento)
             return True
         return False
+
+
+# Instancia compartida por los módulos del cajero.
+gestor_usuarios = GestorUsuarios()
+
+
+def obtener_usuario(pin):
+    """Retorna el usuario asociado al PIN indicado."""
+    return gestor_usuarios.obtener_usuario(pin)
